@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>台股量化選股 × 台達電 (2308) 基本面研究整合平台</title>
+<style>
+  :root {
+    --bg: #F7F4EF;
+    --bar: #FDFBF7;
+    --border: #E2DBD0;
+    --text: #2D2620;
+    --muted: #6E6256;
+    --accent: #8B5A2B;
+    --accent-bg: #EFE5D6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "Microsoft JhengHei", sans-serif; background: var(--bg); color: var(--text); }
+  .portal-shell { display: flex; flex-direction: column; height: 100vh; width: 100vw; }
+  .portal-topbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 8px 20px; background: var(--bar); border-bottom: 1px solid var(--border);
+    box-shadow: 0 1px 3px rgba(45, 38, 32, 0.06); flex-shrink: 0; flex-wrap: wrap;
+  }
+  .portal-brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; }
+  .portal-badge {
+    font-size: 11px; font-weight: 700; color: var(--accent); background: var(--accent-bg);
+    border: 1px solid #DECDB4; padding: 2px 8px; border-radius: 6px;
+  }
+  .portal-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .portal-tab {
+    border: 1px solid var(--border); background: #FFFFFF; color: var(--muted);
+    padding: 7px 14px; border-radius: 8px; font-size: 13px; font-weight: 700;
+    cursor: pointer; transition: all 0.15s;
+  }
+  .portal-tab:hover { border-color: var(--accent); color: var(--text); }
+  .portal-tab.active {
+    background: var(--accent); color: #FFFFFF; border-color: var(--accent);
+    box-shadow: 0 2px 6px rgba(139, 90, 43, 0.22);
+  }
+  .portal-frames { position: relative; flex: 1; width: 100%; overflow: hidden; }
+  .portal-frame {
+    position: absolute; inset: 0; width: 100%; height: 100%; border: none;
+    display: none; background: var(--bg);
+  }
+  .portal-frame.active { display: block; }
+</style>
+</head>
+<body>
+<div class="portal-shell">
+  <nav class="portal-topbar">
+    <div class="portal-brand">
+      <span class="portal-badge">QUANT × FUNDAMENTAL</span>
+      <span>台股量化選股 × 台達電 (2308) 研究整合平台</span>
+    </div>
+    <div class="portal-tabs">
+      <button type="button" class="portal-tab active" data-target="strategy" onclick="switchPortal('strategy')">
+        📊 量化選股策略 & 3D 動態島
+      </button>
+      <button type="button" class="portal-tab" data-target="delta" onclick="switchPortal('delta')">
+        ⚡ 台達電 (2308) 電力與重電研究
+      </button>
+    </div>
+  </nav>
+  <div class="portal-frames">
+    <iframe id="frame-strategy" class="portal-frame active" src="https://annie752703-svg.github.io/taiwan-stock-strategy/#paper=antonacci_2012" title="量化選股策略平台"></iframe>
+    <iframe id="frame-delta" class="portal-frame" src="https://annie752703-svg.github.io/delta-2308-research/" title="台達電 (2308) 研究平台"></iframe>
+  </div>
+</div>
+<script>
+  function switchPortal(target) {
+    document.querySelectorAll('.portal-tab').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.target === target);
+    });
+    document.querySelectorAll('.portal-frame').forEach(frame => {
+      frame.classList.toggle('active', frame.id === 'frame-' + target);
+    });
+    window.location.hash = target === 'delta' ? '#delta' : '#strategy';
+  }
+  window.addEventListener('DOMContentLoaded', () => {
+    if (window.location.hash === '#delta') switchPortal('delta');
+  });
+</script>
+</body>
+</html>
